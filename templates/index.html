@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Catalogue Excel Updater</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --border: #dfe4ec;
+      --text: #162032;
+      --muted: #5b677d;
+      --primary: #1a56db;
+      --primary-hover: #1444b3;
+      --green-bg: #e7f6ec;
+      --green-text: #136c34;
+      --amber-bg: #fff6df;
+      --amber-text: #946200;
+      --red-bg: #fdecec;
+      --red-text: #a61b1b;
+      --slate-bg: #eef2f6;
+      --slate-text: #364152;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container { max-width: 1180px; margin: 0 auto; padding: 28px 20px 60px; }
+    header { margin-bottom: 24px; }
+    h1 { margin: 0 0 6px; font-size: 1.75rem; font-weight: 700; }
+    .subtitle { margin: 0; color: var(--muted); font-size: 0.96rem; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 1px 3px rgba(16, 24, 40, 0.04);
+      margin-bottom: 20px;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-top: 16px; }
+    .drop-zone {
+      border: 2px dashed #c4cddb;
+      border-radius: 10px;
+      padding: 18px;
+      background: #fafbfd;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .drop-zone.dragover { border-color: var(--primary); background: #eff4ff; }
+    .drop-zone label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.95rem; }
+    .drop-zone .hint { font-size: 0.82rem; color: var(--muted); margin-bottom: 10px; }
+    input[type="file"] { width: 100%; font-size: 0.88rem; }
+    select, input[type="number"] {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      background: #fff;
+    }
+    .field-label { display: block; font-size: 0.84rem; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; align-items: center; }
+    button {
+      border: none;
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, opacity 0.15s;
+    }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-secondary { background: #e9eef7; color: #1a3b7c; }
+    .btn-secondary:hover:not(:disabled) { background: #dce5f5; }
+    .btn-download { background: #136c34; color: #fff; }
+    .btn-download:hover { background: #0f5629; }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { background: #f8fafc; }
+    .error-banner {
+      display: none;
+      background: var(--red-bg);
+      color: var(--red-text);
+      border: 1px solid #f5c2c2;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-top: 14px;
+      font-size: 0.9rem;
+    }
+    #results { display: none; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .kpi { border-radius: 10px; padding: 14px 16px; border: 1px solid var(--border); background: #fff; }
+    .kpi .num { font-size: 1.6rem; font-weight: 700; line-height: 1.1; }
+    .kpi .lbl { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+    .kpi.green { background: var(--green-bg); color: var(--green-text); border-color: #b7e4c7; }
+    .kpi.amber { background: var(--amber-bg); color: var(--amber-text); border-color: #f3dc9a; }
+    .kpi.red { background: var(--red-bg); color: var(--red-text); border-color: #f5c2c2; }
+    .kpi.slate { background: var(--slate-bg); color: var(--slate-text); }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 14px; }
+    .tab-btn { background: transparent; color: var(--muted); padding: 7px 14px; border-radius: 6px; font-size: 0.88rem; }
+    .tab-btn.active { background: #eff4ff; color: var(--primary); }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: #f8fafc; font-weight: 600; color: #364152; white-space: nowrap; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; }
+    .badge-green { background: var(--green-bg); color: var(--green-text); }
+    .badge-amber { background: var(--amber-bg); color: var(--amber-text); }
+    .badge-red { background: var(--red-bg); color: var(--red-text); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.82rem; }
+    .empty-msg { color: var(--muted); font-size: 0.9rem; padding: 12px 0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Product Catalogue Excel Updater</h1>
+      <p class="subtitle">
+        Upload your Product Details and Farmer Extract Excel sheets to apply price, MRP, and stock updates with intelligent matching and manual-review flagging.
+      </p>
+    </header>
+
+    <div class="card">
+      <form id="uploadForm">
+        <div class="grid-2">
+          <div class="drop-zone" data-target="productFile">
+            <label for="productFile">1. Product Details Excel</label>
+            <div class="hint">Existing catalogue (.xlsx or OOXML .xls)</div>
+            <input id="productFile" name="product_file" type="file" accept=".xlsx,.xls" />
+          </div>
+          <div class="drop-zone" data-target="farmerFile">
+            <label for="farmerFile">2. Farmer Extract Excel</label>
+            <div class="hint">Delivered quantities, Sale Price &amp; MRP (.xlsx or OOXML .xls)</div>
+            <input id="farmerFile" name="farmer_file" type="file" accept=".xlsx,.xls" />
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div>
+            <label class="field-label" for="stockMode">Stock Increment Mode</label>
+            <select id="stockMode" name="stock_mode">
+              <option value="pack" selected>Pack Count (Delivered Qnty / Pack Size)</option>
+              <option value="delivered">Raw Delivered Quantity</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="autoThreshold">Auto-Match Threshold</label>
+            <input id="autoThreshold" name="auto_threshold" type="number" step="0.01" min="0.50" max="1.00" value="0.86" />
+          </div>
+          <div>
+            <label class="field-label" for="reviewThreshold">Manual Review Threshold</label>
+            <input id="reviewThreshold" name="review_threshold" type="number" step="0.01" min="0.30" max="0.95" value="0.62" />
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="runBtn" type="submit" class="btn-primary">Process &amp; Update Excel</button>
+          {% if samples_available %}
+          <button id="sampleBtn" type="button" class="btn-secondary">Run Demo with Sample Dataset</button>
+          {% endif %}
+        </div>
+        <div id="errorBox" class="error-banner"></div>
+      </form>
+    </div>
+
+    <div id="results" class="card">
+      <div class="actions" style="margin-top: 0; margin-bottom: 16px; justify-content: space-between;">
+        <h2 style="margin: 0; font-size: 1.2rem;">Reconciliation Results</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+          <button id="dlProductBtn" type="button" class="btn-download">Download Updated_Product_Details.xlsx</button>
+          <button id="dlReportBtn" type="button" class="btn-outline">Download Reconciliation_Report.xlsx</button>
+        </div>
+      </div>
+
+      <div id="kpiGrid" class="kpis"></div>
+
+      <div class="tabs">
+        <button type="button" class="tab-btn active" data-tab="matched">Matched Updates</button>
+        <button type="button" class="tab-btn" data-tab="ambiguous">Manual Review (Ambiguous)</button>
+        <button type="button" class="tab-btn" data-tab="unmatched">Unmatched / Additional</button>
+        <button type="button" class="tab-btn" data-tab="issues">Data Quality Notes</button>
+      </div>
+
+      <div id="tabContent" class="table-wrap"></div>
+    </div>
+  </div>
+
+  <script>
+    let latestData = null;
+    let activeTab = "matched";
+
+    const form = document.getElementById("uploadForm");
+    const runBtn = document.getElementById("runBtn");
+    const sampleBtn = document.getElementById("sampleBtn");
+    const errorBox = document.getElementById("errorBox");
+    const resultsCard = document.getElementById("results");
+
+    document.querySelectorAll(".drop-zone").forEach((zone) => {
+      const input = document.getElementById(zone.dataset.target);
+      zone.addEventListener("dragover", (e) => { e.preventDefault(); zone.classList.add("dragover"); });
+      zone.addEventListener("dragleave", () => zone.classList.remove("dragover"));
+      zone.addEventListener("drop", (e) => {
+        e.preventDefault();
+        zone.classList.remove("dragover");
+        if (e.dataTransfer.files.length) input.files = e.dataTransfer.files;
+      });
+    });
+
+    function showError(msg) {
+      errorBox.textContent = msg;
+      errorBox.style.display = "block";
+    }
+
+    function clearError() {
+      errorBox.textContent = "";
+      errorBox.style.display = "none";
+    }
+
+    function downloadBase64(b64, filename) {
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      const blob = new Blob([bytes], {
+        type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    async function submitJob(useSample) {
+      clearError();
+      runBtn.disabled = true;
+      if (sampleBtn) sampleBtn.disabled = true;
+      runBtn.textContent = "Processing...";
+
+      try {
+        const fd = new FormData(form);
+        if (useSample) fd.set("use_sample", "true");
+        const resp = await fetch("/api/process", { method: "POST", body: fd });
+        const data = await resp.json();
+        if (!resp.ok) {
+          showError(data.error || "Processing failed.");
+          return;
+        }
+        latestData = data;
+        renderResults();
+      } catch (err) {
+        showError("Request failed: " + err.message);
+      } finally {
+        runBtn.disabled = false;
+        if (sampleBtn) sampleBtn.disabled = false;
+        runBtn.textContent = "Process & Update Excel";
+      }
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      submitJob(false);
+    });
+
+    if (sampleBtn) {
+      sampleBtn.addEventListener("click", () => submitJob(true));
+    }
+
+    document.getElementById("dlProductBtn").addEventListener("click", () => {
+      if (latestData?.files) {
+        downloadBase64(latestData.files.updated_product_b64, latestData.files.updated_product_name);
+      }
+    });
+
+    document.getElementById("dlReportBtn").addEventListener("click", () => {
+      if (latestData?.files) {
+        downloadBase64(latestData.files.reconciliation_report_b64, latestData.files.reconciliation_report_name);
+      }
+    });
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeTab = btn.dataset.tab;
+        renderTab();
+      });
+    });
+
+    function esc(v) {
+      if (v === null || v === undefined) return "";
+      return String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function renderResults() {
+      const s = latestData.summary;
+      resultsCard.style.display = "block";
+      document.getElementById("kpiGrid").innerHTML = `
+        <div class="kpi"><div class="num">${s.total_catalog_rows}</div><div class="lbl">Catalogue Rows</div></div>
+        <div class="kpi"><div class="num">${s.total_farmer_rows}</div><div class="lbl">Farmer Rows</div></div>
+        <div class="kpi green"><div class="num">${s.matched_count}</div><div class="lbl">Matched &amp; Updated</div></div>
+        <div class="kpi amber"><div class="num">${s.ambiguous_count}</div><div class="lbl">Flagged Manual Review</div></div>
+        <div class="kpi red"><div class="num">${s.unmatched_count}</div><div class="lbl">Unmatched / Additional</div></div>
+        <div class="kpi slate"><div class="num">${s.data_issue_count}</div><div class="lbl">Data Quality Notes</div></div>
+      `;
+      renderTab();
+    }
+
+    function renderTab() {
+      if (!latestData) return;
+      const el = document.getElementById("tabContent");
+
+      if (activeTab === "matched") {
+        const rows = latestData.matched_updates || [];
+        if (!rows.length) { el.innerHTML = '<p class="empty-msg">No matched updates.</p>'; return; }
+        el.innerHTML = `<table>
+          <thead><tr>
+            <th>Farmer Product</th><th>Catalog Row</th><th>Matched Catalog Product</th>
+            <th>Sale Price</th><th>MRP</th><th>Stock Update</th><th>Confidence</th><th>Variant Resolution</th>
+          </tr></thead>
+          <tbody>${rows.map((r) => `<tr>
+            <td><strong>${esc(r.farmer_product_name)}</strong></td>
+            <td class="mono">${esc(r.catalog_row_num)}</td>
+            <td>${esc(r.catalog_parent_name)}<br><span class="mono">${esc(r.catalog_child_name)}</span></td>
+            <td>${esc(r.old_price)} &rarr; <strong>${esc(r.new_price)}</strong></td>
+            <td>${esc(r.old_mrp)} &rarr; <strong>${esc(r.new_mrp)}</strong></td>
+            <td>${esc(r.old_stock)} + ${esc(r.stock_added)} = <strong>${esc(r.new_stock)}</strong></td>
+            <td><span class="badge badge-green">${Number(r.confidence).toFixed(3)}</span></td>
+            <td>${esc(r.variant_notes)}</td>
+          </tr>`).join("")}</tbody></table>`;
+      } else if (activeTab === "ambiguous") {
+        const rows = latestData.ambiguous_manual_review || [];
+        if (!rows.length) { el.innerHTML = '<p class="empty-msg">No ambiguous matches.</p>'; return; }
+        el.innerHTML = `<table>
+          <thead><tr>
+            <th>Farmer Product</th><th>Category</th><th>Pack</th><th>Sale / MRP</th><th>Flag Reason &amp; Variants</th>
+          </tr></thead>
+          <tbody>${rows.map((r) => `<tr>
+            <td><strong>${esc(r.product_name)}</strong></td>
+            <td>${esc(r.category)}</td>
+            <td>${esc(r.pack_size)} ${esc(r.unit)} (${esc(r.pack_count)} packs)</td>
+            <td>${esc(r.sale_price)} / ${esc(r.mrp)}</td>
+            <td><span class="badge badge-amber">Review</span> ${esc(r.reason)}<br><small>${esc(r.variant_notes)}</small></td>
+          </tr>`).join("")}</tbody></table>`;
+      } else if (activeTab === "unmatched") {
+        const rows = latestData.unmatched_additional || [];
+        if (!rows.length) { el.innerHTML = '<p class="empty-msg">No unmatched products.</p>'; return; }
+        el.innerHTML = `<table>
+          <thead><tr>
+            <th>Product Name</th><th>Category</th><th>Delivered</th><th>Pack</th><th>Sale / MRP</th><th>Analysis</th>
+          </tr></thead>
+          <tbody>${rows.map((r) => `<tr>
+            <td><strong>${esc(r.product_name)}</strong></td>
+            <td>${esc(r.category)}</td>
+            <td>${esc(r.delivered_qty)} ${esc(r.unit)}</td>
+            <td>${esc(r.pack_size)} (${esc(r.pack_count)} packs)</td>
+            <td>${esc(r.sale_price)} / ${esc(r.mrp)}</td>
+            <td><span class="badge badge-red">Unmatched</span> ${esc(r.reason)}</td>
+          </tr>`).join("")}</tbody></table>`;
+      } else {
+        const rows = latestData.data_quality_issues || [];
+        if (!rows.length) { el.innerHTML = '<p class="empty-msg">No data quality issues detected.</p>'; return; }
+        el.innerHTML = `<table>
+          <thead><tr><th>Source</th><th>Row</th><th>Issue Type</th><th>Details</th></tr></thead>
+          <tbody>${rows.map((r) => `<tr>
+            <td>${esc(r.source)}</td>
+            <td class="mono">${esc(r.row)}</td>
+            <td class="mono">${esc(r.issue_type)}</td>
+            <td>${esc(r.details)}</td>
+          </tr>`).join("")}</tbody></table>`;
+      }
+    }
+  </script>
+</body>
+</html>

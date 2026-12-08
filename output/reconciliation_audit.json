@@ -1,0 +1,389 @@
+{
+  "generated_at_utc": "2026-12-07T13:14:20.217746+00:00",
+  "config": {
+    "auto_match_threshold": 0.86,
+    "review_threshold": 0.62,
+    "ambiguity_margin": 0.08,
+    "token_match_floor": 0.78,
+    "stock_mode": "pack",
+    "allow_not_used_auto_update": false
+  },
+  "summary": {
+    "total_catalog_rows": 814,
+    "total_farmer_rows": 9,
+    "matched_count": 4,
+    "ambiguous_count": 1,
+    "unmatched_count": 4,
+    "data_issue_count": 16
+  },
+  "matched_updates": [
+    {
+      "farmer_row_num": 3,
+      "farmer_product_name": "Palak",
+      "catalog_row_num": 89,
+      "product_id": 5,
+      "catalog_parent_name": "Palak / Spinach - Natural",
+      "catalog_child_name": "-",
+      "old_price": 29.0,
+      "new_price": 29.0,
+      "old_mrp": 30.0,
+      "new_mrp": 30.0,
+      "delivered_qty": 45.0,
+      "pack_size": 1.0,
+      "pack_count": 45.0,
+      "stock_added": 45.0,
+      "old_stock": 990.0,
+      "new_stock": 1035.0,
+      "confidence": 1.0,
+      "match_reason": "Matched 'Palak / Spinach - Natural' (Row 89, score=1.000).",
+      "variant_notes": "Exact pack match (1 bundle == 1 bundle)"
+    },
+    {
+      "farmer_row_num": 4,
+      "farmer_product_name": "Yellow Capsicum",
+      "catalog_row_num": 517,
+      "product_id": "0x4r",
+      "catalog_parent_name": "Yellow Capsicum - Natural",
+      "catalog_child_name": "ढाई सौ ग्राम",
+      "old_price": 69.0,
+      "new_price": 55.0,
+      "old_mrp": 70.0,
+      "new_mrp": 55.0,
+      "delivered_qty": 2.0,
+      "pack_size": 0.25,
+      "pack_count": 8.0,
+      "stock_added": 8.0,
+      "old_stock": 0.0,
+      "new_stock": 8.0,
+      "confidence": 1.0,
+      "match_reason": "Matched 'Yellow Capsicum - Natural' (Row 517, score=1.000).",
+      "variant_notes": "Exact pack match (250 gm == 250 gm)"
+    },
+    {
+      "farmer_row_num": 7,
+      "farmer_product_name": "Raw Banana",
+      "catalog_row_num": 527,
+      "product_id": 15,
+      "catalog_parent_name": "Raw Banana (For Curry) - Natural",
+      "catalog_child_name": "एक",
+      "old_price": 25.0,
+      "new_price": 21.0,
+      "old_mrp": 25.0,
+      "new_mrp": 25.0,
+      "delivered_qty": 4.0,
+      "pack_size": 1.0,
+      "pack_count": 4.0,
+      "stock_added": 4.0,
+      "old_stock": 1.0,
+      "new_stock": 5.0,
+      "confidence": 1.0,
+      "match_reason": "Matched 'Raw Banana (For Curry) - Natural' (Row 527, score=1.000).",
+      "variant_notes": "Exact pack match (1 piece == 1 piece)"
+    },
+    {
+      "farmer_row_num": 8,
+      "farmer_product_name": "Papaya",
+      "catalog_row_num": 522,
+      "product_id": 111,
+      "catalog_parent_name": "Papaya",
+      "catalog_child_name": "950 - 1050 gm",
+      "old_price": 55.0,
+      "new_price": 55.0,
+      "old_mrp": 55.0,
+      "new_mrp": 55.0,
+      "delivered_qty": 5.0,
+      "pack_size": 1.0,
+      "pack_count": 5.0,
+      "stock_added": 5.0,
+      "old_stock": 3.0,
+      "new_stock": 8.0,
+      "confidence": 1.0,
+      "match_reason": "Matched 'Papaya' (Row 522, score=1.000).",
+      "variant_notes": "Weight 1000 gm matches catalog description '1.0 Piece' (950-1050 gm)"
+    }
+  ],
+  "ambiguous_manual_review": [
+    {
+      "farmer_row": 10,
+      "product_name": "Rose Apple",
+      "category": "Fruits",
+      "pack_size": 0.25,
+      "unit": "kg",
+      "delivered_qty": 2.0,
+      "pack_count": 8.0,
+      "sale_price": 45.0,
+      "mrp": 50.0,
+      "confidence": 1.0,
+      "reason": "Matched parent 'Rose Apple/Panneer - Natural' (1.000), variant unresolved.",
+      "variant_notes": "Matched parent 'Rose Apple/Panneer - Natural' (2 variants: Row 68 (500.0 gm, price=145.0, mrp=150.0); Row 69 (1.0 kg, price=279.0, mrp=300.0)), but none match farmer pack '0.25 kg'.",
+      "candidates": [
+        {
+          "parent_name": "Rose Apple/Panneer - Natural",
+          "category": "Veggies & Fruits",
+          "sub_category": "Fruits",
+          "score": 1.0,
+          "variants": [
+            {
+              "row": 68,
+              "product_id": 22,
+              "child_name": "आधा किलो",
+              "quantity": 500.0,
+              "unit": "gm",
+              "price": 145.0,
+              "mrp_price": 150.0,
+              "stock": 0.0
+            },
+            {
+              "row": 69,
+              "product_id": 23,
+              "child_name": "एक किलो",
+              "quantity": 1.0,
+              "unit": "kg",
+              "price": 279.0,
+              "mrp_price": 300.0,
+              "stock": 10.0
+            }
+          ]
+        },
+        {
+          "parent_name": "Fig/Anjeer (Turkey Brown) - Natural",
+          "category": "Not Used",
+          "sub_category": "Not Used",
+          "score": 0.6664,
+          "variants": [
+            {
+              "row": 121,
+              "product_id": "MjIx",
+              "child_name": "Half Kilo",
+              "quantity": 500.0,
+              "unit": "gm",
+              "price": 210.0,
+              "mrp_price": 210.0,
+              "stock": 10.0
+            }
+          ]
+        },
+        {
+          "parent_name": "A2 Milk Paneer - Traditionally Made.",
+          "category": "Tvarit (त्वरित)-Express 44 Mins Delivery",
+          "sub_category": "Dairy Products and Sweets - Tvarit",
+          "score": 0.4985,
+          "variants": [
+            {
+              "row": 402,
+              "product_id": "OTYy",
+              "child_name": "दो सौ",
+              "quantity": 200.0,
+              "unit": "gm",
+              "price": 172.0,
+              "mrp_price": 180.0,
+              "stock": 10.0
+            },
+            {
+              "row": 403,
+              "product_id": "OTYz",
+              "child_name": "ढाई  सौ",
+              "quantity": 250.0,
+              "unit": "gm",
+              "price": 215.0,
+              "mrp_price": 225.0,
+              "stock": 10.0
+            },
+            {
+              "row": 404,
+              "product_id": "OTY0",
+              "child_name": "तीन सौ",
+              "quantity": 300.0,
+              "unit": "gm",
+              "price": 258.0,
+              "mrp_price": 270.0,
+              "stock": 10.0
+            },
+            {
+              "row": 405,
+              "product_id": "OTY2",
+              "child_name": "आधा किलो,",
+              "quantity": 500.0,
+              "unit": "gm",
+              "price": 430.0,
+              "mrp_price": 450.0,
+              "stock": 10.0
+            },
+            {
+              "row": 406,
+              "product_id": "OTY3",
+              "child_name": "सौ",
+              "quantity": 100.0,
+              "unit": "gm",
+              "price": 86.0,
+              "mrp_price": 90.0,
+              "stock": 10.0
+            },
+            {
+              "row": 407,
+              "product_id": "OTcx",
+              "child_name": "एक किलो",
+              "quantity": 1.0,
+              "unit": "kg",
+              "price": 850.0,
+              "mrp_price": 850.0,
+              "stock": 10.0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "unmatched_additional": [
+    {
+      "farmer_row": 2,
+      "product_name": "Cauliflower, 1 pc",
+      "category": "Vegetables",
+      "delivered_qty": 4.0,
+      "unit": "Piece",
+      "pack_size": 1.0,
+      "pack_count": 4.0,
+      "sale_price": 55.0,
+      "mrp": 55.0,
+      "highest_rejected_score": 0.1875,
+      "reason": "No catalog product met minimum similarity threshold. Highest rejected candidate: 'Wheat/Gehun/Godi (Sharbati) - Natural' (score=0.188, name_sim=0.637 ('gobi' ~ 'godi'); Incompatible category 'Groceries/Grains-Pulses' for produce 'Vegetables')."
+    },
+    {
+      "farmer_row": 5,
+      "product_name": "Lettuce Green",
+      "category": "Salads",
+      "delivered_qty": 2.0,
+      "unit": "Bundle",
+      "pack_size": 1.0,
+      "pack_count": 2.0,
+      "sale_price": 45.0,
+      "mrp": 45.0,
+      "highest_rejected_score": 0.0,
+      "reason": "No catalog product met minimum similarity threshold."
+    },
+    {
+      "farmer_row": 6,
+      "product_name": "Mint Leaves",
+      "category": "Leafy Vegetables",
+      "delivered_qty": 2.0,
+      "unit": "Bundle",
+      "pack_size": 1.0,
+      "pack_count": 2.0,
+      "sale_price": 35.0,
+      "mrp": 35.0,
+      "highest_rejected_score": 0.0,
+      "reason": "No catalog product met minimum similarity threshold."
+    },
+    {
+      "farmer_row": 9,
+      "product_name": "Beetroot Ooty",
+      "category": "Vegetables",
+      "delivered_qty": 1.5,
+      "unit": "kg",
+      "pack_size": 0.5,
+      "pack_count": 3.0,
+      "sale_price": 59.0,
+      "mrp": 60.0,
+      "highest_rejected_score": 0.0,
+      "reason": "No catalog product met minimum similarity threshold."
+    }
+  ],
+  "data_quality_issues": [
+    {
+      "source": "Product Details",
+      "row": 35,
+      "issue_type": "duplicate_product_id",
+      "details": "product_id 'MTg=' also appears on row 25."
+    },
+    {
+      "source": "Product Details",
+      "row": 253,
+      "issue_type": "duplicate_product_id",
+      "details": "product_id 'Mjg3' also appears on row 154."
+    },
+    {
+      "source": "Product Details",
+      "row": 520,
+      "issue_type": "price_exceeds_mrp",
+      "details": "Existing price (65.0) > mrp_price (64.0) for 'Button Mushroom (weekly)'."
+    },
+    {
+      "source": "Product Details",
+      "row": 776,
+      "issue_type": "duplicate_product_id",
+      "details": "product_id 'MTAyMg==' also appears on row 438."
+    },
+    {
+      "source": "Product Details",
+      "row": 776,
+      "issue_type": "price_exceeds_mrp",
+      "details": "Existing price (65.0) > mrp_price (59.0) for 'Bangar Kaddi Rice Flour - Natural'."
+    },
+    {
+      "source": "Product Details",
+      "row": 781,
+      "issue_type": "duplicate_product_id",
+      "details": "product_id 'MTAyOQ==' also appears on row 442."
+    },
+    {
+      "source": "Product Details",
+      "row": 786,
+      "issue_type": "duplicate_product_id",
+      "details": "product_id 'MTAzNA==' also appears on row 445."
+    },
+    {
+      "source": "Product Details",
+      "row": 788,
+      "issue_type": "duplicate_product_id",
+      "details": "product_id 'MTA0Mw==' also appears on row 452."
+    },
+    {
+      "source": "Product Details",
+      "row": 790,
+      "issue_type": "duplicate_product_id",
+      "details": "product_id 'MTA0Nw==' also appears on row 455."
+    },
+    {
+      "source": "Product Details",
+      "row": 791,
+      "issue_type": "duplicate_product_id",
+      "details": "product_id 'MTA0OA==' also appears on row 456."
+    },
+    {
+      "source": "Product Details",
+      "row": 793,
+      "issue_type": "duplicate_product_id",
+      "details": "product_id 'MTA1MA==' also appears on row 458."
+    },
+    {
+      "source": "Product Details",
+      "row": 795,
+      "issue_type": "combined_unit_string",
+      "details": "Unit column contains combined value '250gm' (normalized automatically)."
+    },
+    {
+      "source": "Product Details",
+      "row": 811,
+      "issue_type": "duplicate_product_id",
+      "details": "product_id 'MTA2NA==' also appears on row 468."
+    },
+    {
+      "source": "Product Details",
+      "row": 816,
+      "issue_type": "blank_row",
+      "details": "Completely blank row skipped during matching."
+    },
+    {
+      "source": "Product Details",
+      "row": 817,
+      "issue_type": "blank_row",
+      "details": "Completely blank row skipped during matching."
+    },
+    {
+      "source": "Product Details",
+      "row": 818,
+      "issue_type": "blank_row",
+      "details": "Completely blank row skipped during matching."
+    }
+  ]
+}
